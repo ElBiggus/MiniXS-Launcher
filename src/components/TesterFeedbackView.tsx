@@ -1422,7 +1422,7 @@ export function TesterFeedbackView({
                 </span>
                 <span className="qa-attach-hint">
                   Drop, pick, or paste (<span className="mono">Ctrl+V</span>) &mdash; auto-resized
-                  &le; 1280px WebP/JPEG (&le; 250 KB)
+                  &le; 720px high WebP/JPEG (&le; 250 KB)
                 </span>
               </div>
 

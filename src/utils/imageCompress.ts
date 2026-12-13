@@ -1,7 +1,7 @@
 import type { TesterFeedbackImageInput } from "../types/launcher";
 
 export const MAX_FEEDBACK_IMAGES = 3;
-export const MAX_FEEDBACK_IMAGE_WIDTH = 1280;
+export const MAX_FEEDBACK_IMAGE_HEIGHT = 720;
 export const MAX_FEEDBACK_IMAGE_BYTES = 250 * 1024; // 250 KB decoded
 
 export interface CompressedFeedbackImage extends TesterFeedbackImageInput {
@@ -54,7 +54,7 @@ function tryEncodeCanvas(
 }
 
 /**
- * Resizes an image file/blob via `<canvas>` to at most 1280px wide and compresses it as WebP
+ * Resizes an image file/blob via `<canvas>` to at most 720px high and compresses it as WebP
  * (falling back to JPEG) starting at quality 0.78 and stepping down quality/dimensions if needed
  * to stay `<= 250 KB` decoded.
  */
@@ -73,7 +73,7 @@ export async function compressFeedbackScreenshot(
     throw new Error(`Could not read dimensions of "${fileName}".`);
   }
 
-  const maxWidths = [MAX_FEEDBACK_IMAGE_WIDTH, 1024, 800, 640];
+  const maxHeights = [MAX_FEEDBACK_IMAGE_HEIGHT, 576, 450, 360];
   const qualities = [0.78, 0.68, 0.58, 0.48, 0.38, 0.28];
   const mimes: ("image/webp" | "image/jpeg")[] = ["image/webp", "image/jpeg"];
 
@@ -92,8 +92,8 @@ export async function compressFeedbackScreenshot(
     height: number;
   } | null = null;
 
-  for (const maxW of maxWidths) {
-    const scale = srcW > maxW ? maxW / srcW : 1;
+  for (const maxH of maxHeights) {
+    const scale = srcH > maxH ? maxH / srcH : 1;
     const width = Math.max(1, Math.round(srcW * scale));
     const height = Math.max(1, Math.round(srcH * scale));
     canvas.width = width;
